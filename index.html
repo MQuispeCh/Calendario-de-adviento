@@ -101,6 +101,18 @@
   .owed li .st.ok{background:rgba(127,216,190,.2);color:var(--mint)}
   .owed li.done .gn{text-decoration:line-through;opacity:.6}
   .owed .sum{font-size:13px;color:var(--soft);margin-top:2px}
+  /* opciones */
+  .choose{max-width:340px;margin:18px auto 0;text-align:center}
+  .choose h4{font-family:Caveat,cursive;font-size:28px;color:var(--gold);font-weight:700}
+  .choose p{font-size:12px;color:var(--soft);margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .opt{background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.15);border-radius:14px;padding:12px 6px 10px;color:#fff;cursor:pointer;
+    font:700 12px/1.25 Nunito;display:flex;flex-direction:column;align-items:center;gap:6px;transition:.2s;position:relative}
+  .opt .oe{font-size:30px}
+  .opt img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+  .opt.sel{border-color:var(--gold);background:rgba(245,199,107,.18);transform:translateY(-3px)}
+  .opt.sel::after{content:"✓";position:absolute;top:-9px;right:-7px;background:var(--gold);color:var(--ink);width:22px;height:22px;border-radius:50%;font-size:13px;display:grid;place-items:center}
+  .btn.wa.off{opacity:.45;pointer-events:none}
   /* carta de amor */
   .letter{position:relative;margin:22px auto 0;max-width:340px;background:#fffdf7;color:#4a3a5c;border-radius:6px;padding:22px 22px 18px;
     transform:rotate(1.5deg);box-shadow:0 18px 40px -12px rgba(0,0,0,.6);
@@ -220,11 +232,16 @@
         <div id="mDel"></div>
       </div>
     </div>
+    <div class="choose" id="choose">
+      <h4>Elige tu regalo 👇</h4>
+      <p id="chooseHint">Toca la opción que más te guste</p>
+      <div class="opts" id="opts"></div>
+    </div>
     <div class="letter">
       <span class="stamp">💌</span>
       <div class="hd" id="lHd">Notita del día</div>
       <div class="tx" id="lTx"></div>
-      <div class="sg">— Tu Jesús ♥</div>
+      <div class="sg">— Tu novio ♥</div>
     </div>
     <div class="actions">
       <a class="btn wa" id="mWa" href="#" target="_blank" rel="noopener">
@@ -272,6 +289,7 @@ const GIFTS = [
   {e:"🎁", n:"Regalo sorpresa", t:"Feliz Navidad, mi amor. Este lo elijo yo ♥", c:["#ffd2dc","#ff6f91"]},
 ];
 const NOTES = ["Hoy empieza nuestra cuenta regresiva a Navidad. Quiero que cada día de este mes tengas un motivo para sonreír, y que todos lleven mi nombre.", "No sé si te lo digo suficiente, pero tu risa es mi sonido favorito del mundo.", "Para que me lleves a todos lados, como yo te llevo a ti todo el día en mi cabeza.", "Gracias por tenerme paciencia, incluso en mis días más tercos. Eres mi lugar tranquilo.", "Esta noche date un ratito solo para ti. Nadie se lo merece más que tú.", "Me gusta todo de ti, hasta los detallitos que tú ni notas. Esos son mis favoritos.", "Contigo hasta los días más normales se sienten especiales.", "Que esta velita te recuerde que, incluso en los días más grises, tú iluminas los míos.", "Eres la persona con la que quiero compartir lo bueno, lo malo y todo lo que venga.", "Prometo calentarte los pies cuando haga frío… bueno, estas medias me van a ayudar.", "Mi parte favorita del día es cuando hablamos, aunque sea de cualquier tontería.", "Gracias por cuidar a tanta gente en tu trabajo. Hoy déjame cuidarte un poquito a ti.", "Me sigo enamorando de ti en las cosas más simples: cómo me miras, cómo me hablas, cómo eres.", "Tus ojos son de lo más lindo que he visto. No necesitan nada, pero igual aquí tienes un detallito.", "Hoy solo quiero recordarte lo orgulloso que estoy de ti.", "Cada vez que mires tu muñeca, acuérdate de que alguien piensa en ti todo el tiempo.", "Si pudiera, te daría un abrazo cada vez que abres una cajita. Por ahora te mando este y te debo el resto.", "Para tu cafecito de la mañana… y para que pienses en mí con cada sorbo.", "Lo que más me gusta de nosotros es que siempre volvemos a elegirnos.", "Eres linda sin nada, pero me encanta verte arreglarte y sonreírme.", "Tenemos tantos recuerdos bonitos juntos, y todavía nos faltan muchísimos más.", "Me encanta hacer planes contigo, aunque sea ir por un postre. Lo importante es que sea contigo.", "Quiero estar en tus días buenos y también en los malos. Siempre.", "Feliz Navidad, mi amor. Gracias por este año, por tu cariño y por dejarme quererte. Eres mi mejor regalo."];
+const OPTIONS = {"3": [["🧸", "Llavero de peluchito"], ["💗", "Llavero de corazón"], ["🔠", "Llavero con nuestras iniciales"]], "4": [["🎀", "Set de scrunchies satinados"], ["🌸", "Scrunchies color pastel"], ["✨", "Scrunchie XL de terciopelo"]], "5": [["🧖‍♀️", "Mascarillas Tony Moly"], ["👁️", "Parches para ojeras"], ["💋", "Mascarilla para labios"]], "6": [["💅", "Esmalte Vogue efecto gel"], ["🌈", "Set de 3 esmaltes mini"], ["✂️", "Kit de manicure"]], "7": [["🍫", "Ferrero Rocher"], ["🍬", "Bombones surtidos"], ["🍓", "Fresas con chocolate"]], "8": [["🕯️", "Vela navideña"], ["🍦", "Vela de vainilla"], ["🌿", "Difusor de aroma"]], "9": [["🌻", "Ramo de girasoles"], ["🌹", "Ramo de rosas"], ["💐", "Ramo de flores mixtas"]], "10": [["🧦", "Medias del Grinch"], ["🎄", "Medias navideñas"], ["🩴", "Pantuflas afelpadas"]], "11": [["☕", "Taza del Grinch"], ["📷", "Taza con nuestra foto"], ["🎅", "Taza navideña con cuchara"]], "12": [["🧴", "Crema de manos"], ["🌸", "Crema corporal"], ["💋", "Crema de manos + bálsamo labial"]], "13": [["🦋", "Pinzas para el cabello"], ["👑", "Vincha bonita"], ["🤍", "Ganchitos con perlas"]], "14": [["👀", "Rímel"], ["✏️", "Delineador"], ["🌿", "Gel para cejas"]], "15": [["🤍", "Aretes de perla"], ["⭕", "Aretes de argolla"], ["💗", "Aretes de corazón"]], "16": [["📿", "Pulsera de dijes"], ["🧶", "Pulseras a juego (los dos)"], ["✨", "Pulsera dorada"]], "17": [["🌸", "Set body mist + crema"], ["💦", "Body splash"], ["🧪", "Perfume mini"]], "18": [["🐧", "Vaso de pingüino"], ["🥤", "Tomatodo bonito"], ["☕", "Termo para café"]], "19": [["👝", "Cosmetiquera"], ["🫧", "Neceser transparente"], ["🗂️", "Organizador de maquillaje"]], "20": [["🌷", "Rubor"], ["✨", "Iluminador"], ["💄", "Brillo labial"]], "21": [["📸", "Fotos impresas de los dos"], ["📒", "Álbum con nuestras fotos"], ["🖼️", "Cuadrito con nuestra foto"]], "22": [["🍨", "Salida por helado"], ["🍰", "Salida por torta y café"], ["🧇", "Salida por waffles"]], "23": [["📱", "Funda para celular"], ["🔘", "Popsocket"], ["⛓️", "Cadenita para celular"]], "24": [["🎁", "Regalo sorpresa (lo elijo yo)"], ["🍝", "Cena romántica"], ["🎬", "Tarde de cine juntos"]]};
 /* colores de las cajitas: [caja, cinta] */
 const BOXES = [["#ff8fb3","#f5c76b"],["#7fd8be","#fff3d6"],["#9db4ff","#ff8fb3"],["#f5c76b","#e0457b"],
                ["#c49bff","#7fd8be"],["#ff7a6b","#fff3d6"],["#5fc3e4","#f5c76b"],["#ffb36b","#7a4bd6"]];
@@ -287,6 +305,10 @@ let realOpened = new Set([...(store.get("adv2_opened") || []), ...OPENED_FIXED])
 store.set("adv2_opened",[...realOpened]);
 let delivered = new Set([...(store.get("adv2_delivered") || []), ...DELIVERED_FIXED]);
 let ADMIN = false;
+let choices = store.get("adv2_choice") || {};
+const optsFor = d => OPTIONS[d] || null;
+function chosenName(d){ const o=optsFor(d), c=choices[d]; if(!o) return GIFTS[d-1].n; return c!=null ? o[c][1] : null; }
+function chosenEmoji(d){ const o=optsFor(d), c=choices[d]; return (o && c!=null) ? o[c][0] : GIFTS[d-1].e; }
 async function loadDelivered(){
   try{
     const r = await fetch(`https://api.github.com/repos/${REPO}/contents/entregados?ref=main&t=${Date.now()}`,{cache:"no-store"});
@@ -344,7 +366,8 @@ function renderOwed(){
   $("#owedSum").textContent = days.length ? `${pend} pendiente${pend===1?"":"s"} · ${ent} entregado${ent===1?"":"s"}` : "";
   days.forEach(d=>{const g=GIFTS[d-1], ok=delivered.has(d), li=document.createElement("li");
     if(ok) li.className="done";
-    li.innerHTML=`<span>${g.e}</span><span class="gn">${g.n}</span><small>día ${d}</small><span class="st ${ok?"ok":"p"}">${ok?"✅ Entregado":"Pendiente"}</span>`;
+    const nm = chosenName(d) || "Por elegir… 🤔";
+    li.innerHTML=`<span>${chosenEmoji(d)}</span><span class="gn">${nm}</span><small>día ${d}</small><span class="st ${ok?"ok":"p"}">${ok?"✅ Entregado":"Pendiente"}</span>`;
     li.onclick=()=>showGift(d); list.appendChild(li);});
   renderAdmin();
 }
@@ -407,11 +430,31 @@ function showGift(d){
   $("#mDel").innerHTML = delivered.has(d) ? '<span class="delivered-tag">✅ Ya te lo entregué</span>' : "";
   $("#lHd").textContent = `Notita del ${d} de diciembre`;
   $("#lTx").textContent = NOTES[d-1];
-  const msg=`🎁 Regalito del día ${d}\n\n¡Me tocó: ${g.n} ${g.e}!\n\nY me lo debes comprar 😌💕`;
-  $("#mWa").href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+  renderOptions(d);
   $("#modal").classList.add("show"); $("#modal").scrollTop=0;
 }
 
+function renderOptions(d){
+  const o=optsFor(d), box=$("#choose"), wa=$("#mWa");
+  if(!o){ box.style.display="none"; setWa(d); return; }
+  box.style.display="block";
+  const c=choices[d];
+  $("#chooseHint").textContent = c!=null ? "¡Buena elección! Puedes cambiarla si quieres 😌" : "Toca la opción que más te guste";
+  $("#opts").innerHTML = o.map(([e,n,img],i)=>`<button class="opt${c===i?" sel":""}" data-i="${i}">${img?`<img src="${img}" alt="">`:`<span class="oe">${e}</span>`}<span>${n}</span></button>`).join("");
+  $("#opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    choices[d]=+b.dataset.i; if(!PREVIEW) store.set("adv2_choice",choices);
+    renderOptions(d); renderOwed();
+    b.animate([{transform:"scale(1)"},{transform:"scale(1.12)"},{transform:"scale(1)"}],{duration:300});
+  });
+  setWa(d);
+}
+function setWa(d){
+  const wa=$("#mWa"), nm=chosenName(d);
+  if(!nm){ wa.classList.add("off"); wa.href="#"; return; }
+  wa.classList.remove("off");
+  const msg=`🎁 Regalito del día ${d}\n\n¡Me tocó: ${nm} ${chosenEmoji(d)}!\n\nY me lo debes comprar 😌💕`;
+  wa.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+}
 function confetti(){
   const items=["❤","✦","❄","💗","⭐"], cols=["#ff8fb3","#f5c76b","#7fd8be","#fff","#9db4ff"];
   for(let i=0;i<45;i++){const c=document.createElement("div");c.className="conf";c.textContent=items[i%items.length];
